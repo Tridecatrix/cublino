@@ -3,6 +3,8 @@
 For each task or sub-task, record who is responsible, the deadline, and any dependencies.
 Use the entries below as an example.
 
+Weekly meeting time: Monday 1800
+
 ## Week 4
 
 Everyone: create application skeleton - meeting 14:00 17 Aug
