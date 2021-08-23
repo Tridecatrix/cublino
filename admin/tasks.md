@@ -11,11 +11,9 @@ Everyone: create application skeleton and pdf sketch - meeting Friday 1800
 
 ## Week 5
 
-Zhang San: Task 3 isPiecePlacementWellFormed - 21 Aug
+Alex: Get design sketch together (by Tuesday lab)
 
-Jane Bloggs: Task 4 getNeighbours - 23 Aug
-
-Erika Mustermann: Task 6 getViablePiecePlacements - 24 Aug (depends on Task 3)
+Adnan and Brodie: Add sketches of relevant classes (by Tuesday lab)
 
 ## Week 6   
 
