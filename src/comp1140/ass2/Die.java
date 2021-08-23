@@ -4,10 +4,10 @@ import java.util.HashMap;
 
 // class for representing the dice
 public class Die {
-    // HashMap (dictionary) that encodes the value on each face of the die. in the
-    // constructor, the keys of this map will be initialised to top, bottom, front, etc.
+    /** HashMap (dictionary) that encodes the value on each face of the die. in the
+    constructor, the keys of this map will be initialised to top, bottom, front, etc. */
     private HashMap<String, Integer> faces = new HashMap<>(6);
-    // the colour of the dice (white or black), encoded as either 'w' or 'b'
+    /** the colour of the dice (white or black), encoded as either 'w' or 'b' */
     private char color;
 
     /** Constructor for creating a die of a certain colour initialised to

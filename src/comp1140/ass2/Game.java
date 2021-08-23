@@ -1,23 +1,26 @@
 package comp1140.ass2;
 
-public class Game {
+public abstract class Game {
+    private int boardLength;
+    private int boardHeight;
 
-    /** An array storing all the dice on the board */
-    private Die[][] boardArray = new Die[7][7];
+    /** An array storing all the dice on the board; empty spaces are null */
+    private Die[][] boardArray = new Die[this.boardLength][this.boardHeight];
+
     /** The color of the player whose turn it is; encoded as 'w' or 'b' */
     private char turn;
-    /** The players that represents each color*/
+
+    /** The players that are playing each colour; set based on input at the
+     * start of the game */
     private Player whitePlayer;
     private Player blackPlayer;
 
-    public Game() {
 
-    }
+    /** set up the board for the start of the game;
+     * called by the constructor of Pur and Contra */
+    public void initialiseBoard() {}
 
-    public void initialiseBoard() {
-
-    }
-
+    /** given a move (encoded as a series of steps) */
     public void applyMove() {
 
     }
