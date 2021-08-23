@@ -7,7 +7,7 @@ Weekly meeting time: Monday 1800
 
 ## Week 4
 
-Everyone: create application skeleton - meeting 14:00 17 Aug
+Everyone: create application skeleton and pdf sketch - meeting Friday 1800
 
 ## Week 5
 
