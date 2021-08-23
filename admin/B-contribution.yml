@@ -10,8 +10,8 @@ declaration: >-
 contributions:
   - uid: u7303579
     contribution: 33
-  - uid:
-    contribution:
+  - uid: u7300623
+    contribution: 33
   - uid:
     contribution:
 
@@ -20,7 +20,7 @@ contributions:
 signatures:
   - name: Brodie Clarke
     uid: u7303579
-  - name:
-    uid:
+  - name: Adnan Hasnat
+    uid: u7300623
   - name:
     uid:

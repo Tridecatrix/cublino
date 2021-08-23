@@ -10,6 +10,10 @@ public class Die {
     /** the colour of the dice (white or black), encoded as either 'w' or 'b' */
     private char color;
 
+    // Note: the die's location on the board may also be a field, but this
+    // is already encoded by the indexes its stored at on the board; nevertheless,
+    // it may be added as a field later if convenient
+
     /** Constructor for creating a die of a certain colour initialised to
      * the state it has at the beginning of the game */
     public Die(char color) {}
@@ -17,7 +21,7 @@ public class Die {
     /** Constructor for just creating a die */
     public Die(int top, int left, int right, int bottom, int front, int back, char color) {}
 
-    /** Method for permuting the dice's faces after a tip
+    /** Method for permuting the die's faces after a tip
      * (may be renamed to permute()) */
     public void tip(char direction) {}
 }
