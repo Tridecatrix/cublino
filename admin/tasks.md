@@ -7,13 +7,15 @@ Weekly meeting time: Monday 1800
 
 ## Week 4
 
-Everyone: create application skeleton and pdf sketch - meeting Friday 1800
+Everyone: create application skeleton and pdf sketch - meeting Friday 1800 <done>
 
 ## Week 5
 
-Alex: Get design sketch together (by Tuesday lab)
+Alex: Get design sketch together (by Tuesday lab) <done>
 
-Adnan and Brodie: Add sketches of relevant classes (by Tuesday lab)
+Adnan and Brodie: Add sketches of relevant classes (by Tuesday lab) <done>
+
+Everyone: Meeting at Saturday 1800 to discuss plan once assignment details released
 
 ## Week 6   
 
