@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/comp1140-ass2.iml" filepath="$PROJECT_DIR$/comp1140-ass2.iml" />
+      <module fileurl="file://$PROJECT_DIR$/gittest.iml" filepath="$PROJECT_DIR$/gittest.iml" />
     </modules>
   </component>
 </project>
