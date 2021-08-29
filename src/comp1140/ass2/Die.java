@@ -9,6 +9,8 @@ public class Die {
     private HashMap<String, Integer> faces = new HashMap<>(6);
     /** the colour of the dice (white or black), encoded as either 'w' or 'b' */
     private char color;
+    /** location field */
+    private Location diceLoc;
 
     // Note: the die's location on the board may also be a field, but this
     // is already encoded by the indexes its stored at on the board; nevertheless,

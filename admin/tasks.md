@@ -19,6 +19,14 @@ Everyone: Meeting at Saturday 1800 to discuss plan once assignment details relea
 
 ## Week 6   
 
+Adnan: Tasks 3 and 4 (basics)
+
+Brodie: Task 5 (basic part of gui)
+
+Alex: Tasks 6 and 7 (begin working on Pur rules)
+
+Everyone: Discuss plans regarding using encodings with Georgiana on Tuesday + meet again on Friday 1800
+
 ...
 
 ## Mid-Semester Break
