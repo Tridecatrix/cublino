@@ -1,5 +1,7 @@
 package comp1140.ass2;
 
+import java.util.ArrayList;
+
 public class Cublino {
 
     /**
@@ -26,7 +28,24 @@ public class Cublino {
      * @return true if the input state is well formed, otherwise false
      */
     public static Boolean isStateWellFormed(String state) {
-        return null; // FIXME Task 3 (P)
+        if (state == null || (state.length() - 1) % 3 != 0) return false;
+
+
+        // check that first character is a valid variant type
+        if (Character.toLowerCase(state.charAt(0)) != 'c'
+                && Character.toLowerCase(state.charAt(0)) != 'p') return false;
+
+        // otherwise, go through the string, blocks of 3 at a time
+        for (int i = 1; i < state.length(); i += 3) {
+            if (((int) Character.toLowerCase(state.charAt(i))) < 97
+                    || ((int) Character.toLowerCase(state.charAt(i))) > 120) return false;
+            else if (((int) state.charAt(i+1)) < 97 || ((int) state.charAt(i+1)) > 103) return false;
+            else if (!Character.isDigit(state.charAt(i+2))
+                    || (Character.digit(state.charAt(i+2), 10) > 7)
+                    || (Character.digit(state.charAt(i+2), 10) < 1)) return false;
+        }
+
+        return true;
     }
 
     /**
@@ -53,7 +72,41 @@ public class Cublino {
      * @return true if the input state is valid, otherwise false
      */
     public static Boolean isStateValid(String state) {
-        return null; // FIXME Task 4 (P)
+        if (!isStateWellFormed(state)) return false;
+
+        // extract the dice from the state string
+        ArrayList<String> p1Dice = new ArrayList<>();
+        ArrayList<String> p2Dice = new ArrayList<>();
+        ArrayList<String> dice = new ArrayList<>();
+        for (int i = 1; i < state.length(); i += 3) {
+            dice.add(state.substring(i, i+3));
+
+            if (Character.isLowerCase(state.charAt(i))) p1Dice.add(state.substring(i, i+3));
+            else p2Dice.add(state.substring(i, i+3));
+        }
+
+        char variant = Character.toLowerCase(state.charAt(0));
+
+        // check that dice all occupy distinct positions
+        if (dice.stream().map(d -> d.substring(1,3).toLowerCase()).distinct().count() != dice.size()) return false;
+
+        if (variant == 'p') {
+            // check that each player has 7 dice
+            if (p1Dice.size() != 7 || p2Dice.size() != 7) return false;
+            // check that for each player, not all of the dice are at
+            // the end of the board (row = 7 for player 1, row = 1 for player 2)
+            return !p1Dice.stream().allMatch(d -> d.charAt(2) == 7) && !p2Dice.stream().allMatch(d -> d.charAt(2) == 1);
+        }
+        else if (variant == 'c') {
+            // check that each player has at most 7 dice
+            if (p1Dice.size() > 7 || p2Dice.size() > 7) return false;
+            // check that no player has gotten a dice to the end of the board
+            return p1Dice.stream().noneMatch(d -> d.charAt(2) == 7) && p2Dice.stream().noneMatch(d -> d.charAt(2) == 1);
+        }
+
+        // one of the above cases must happen, and a return statement is reached
+        // in either case, but java doesn't know that
+        return true;
     }
 
     /**
