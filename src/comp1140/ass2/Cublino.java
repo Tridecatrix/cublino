@@ -81,7 +81,7 @@ public class Cublino {
         for (int i = 1; i < state.length(); i += 3) {
             dice.add(state.substring(i, i+3));
 
-            if (Character.isLowerCase(state.charAt(i))) p1Dice.add(state.substring(i, i+3));
+            if (Character.isUpperCase(state.charAt(i))) p1Dice.add(state.substring(i, i+3));
             else p2Dice.add(state.substring(i, i+3));
         }
 
@@ -93,15 +93,24 @@ public class Cublino {
         if (variant == 'p') {
             // check that each player has 7 dice
             if (p1Dice.size() != 7 || p2Dice.size() != 7) return false;
+
+            System.out.println("SHOUT!: "+dice);
+
             // check that for each player, not all of the dice are at
             // the end of the board (row = 7 for player 1, row = 1 for player 2)
-            return !p1Dice.stream().allMatch(d -> d.charAt(2) == 7) && !p2Dice.stream().allMatch(d -> d.charAt(2) == 1);
+            return !(p1Dice.stream().allMatch(d -> d.charAt(2) == '7') && p2Dice.stream().allMatch(d -> d.charAt(2) == '1'));
         }
         else if (variant == 'c') {
             // check that each player has at most 7 dice
             if (p1Dice.size() > 7 || p2Dice.size() > 7) return false;
-            // check that no player has gotten a dice to the end of the board
-            return p1Dice.stream().noneMatch(d -> d.charAt(2) == 7) && p2Dice.stream().noneMatch(d -> d.charAt(2) == 1);
+            // check that no more than one player has gotten a dice to the end of the board
+            // (one of the players must have no dice at the end)
+            // plus that there's at least one die remaining (since the rules don't
+            // allow for all the die in a battle to all be removed, so some die must
+            // remain at the end)
+            return dice.size() != 0 &&
+                    (p1Dice.stream().noneMatch(d -> d.charAt(2) == '7')
+                    || p2Dice.stream().noneMatch(d -> d.charAt(2) == '1'));
         }
 
         // one of the above cases must happen, and a return statement is reached
