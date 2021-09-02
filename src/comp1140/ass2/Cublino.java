@@ -133,8 +133,8 @@ public class Cublino {
      * @return 1 if player one has won, 2 if player two has won, 3 if the result is a draw, otherwise 0.
      */
     public static int isGameOverPur(String state) {
-
         // extract the dice from the state string
+        // edited version of code from task 3 that now also counts number of dice at end of board and sums their values
         ArrayList<String> p1Dice = new ArrayList<>();
         ArrayList<String> p2Dice = new ArrayList<>();
         ArrayList<String> dice = new ArrayList<>();
@@ -146,7 +146,6 @@ public class Cublino {
             dice.add(state.substring(i, i + 3));
 
             if (Character.isUpperCase(state.charAt(i))){
-                System.out.println("whitedice");
                 p1Dice.add(state.substring(i, i + 3));
                 if(state.charAt(i+2) == '7'){
                     whiteendcount +=1;
@@ -155,7 +154,6 @@ public class Cublino {
                 }
             }
             else {
-                System.out.println("blackdice");
                 p2Dice.add(state.substring(i, i + 3));
                 if(state.charAt(i+2) == '1'){
                     blackendcount +=1;
@@ -164,13 +162,9 @@ public class Cublino {
                 }
             }
         }
-        System.out.println(whiteendcount);
-        System.out.println(blackendcount);
-        System.out.println(whiteendscore);
-        System.out.println(blackendscore);
+        // checks if either player has 7 dice at the end
         if(blackendcount == 7 || whiteendcount == 7){
-            System.out.println("game should be over");
-
+            // returns outcome based on players scores
             if(whiteendscore==blackendscore) {
                 return 3;
             }
@@ -208,7 +202,37 @@ public class Cublino {
      * @return true if the step is valid for the given state, otherwise false
      */
     public static Boolean isValidStepPur(String state, String step) {
-        return null; // FIXME Task 7 (D)
+        if (!isStateWellFormed(state)) return false;
+        System.out.println("new test");
+        String startpos = step.substring(0,2);
+        String endpos = step.substring(2,4);
+        int playermulti = 0;
+        // extract the dice from the state string
+
+        ArrayList<String> dice = new ArrayList<>();
+        for (int i = 1; i < state.length(); i += 3) {
+            dice.add(state.substring(i, i+3));
+            System.out.println(state.substring(i+1, i+3));
+            if(endpos.equals(state.substring(i+1, i+3))){
+                return false;
+            }
+            if(startpos.equals(state.substring(i+1,i+3))){
+                if (Character.isUpperCase(state.charAt(i))) playermulti=1 ;
+                else playermulti = -1;
+            }
+        }
+        if(playermulti==0)return false;
+        int moveforwards = playermulti * (endpos.charAt(1) - startpos.charAt(1));
+        int movesideways = endpos.charAt(0) - startpos.charAt(0);
+        System.out.println(startpos);
+        System.out.println(endpos);
+        System.out.println(moveforwards);
+        System.out.println(movesideways);
+        if(moveforwards<0) return false;
+        if(moveforwards!=0 && movesideways!=0) return false;
+        if(moveforwards>2 || movesideways >2 || movesideways <-2)return false;
+
+        return true; // FIXME Task 7 (D)
     }
 
     /**
