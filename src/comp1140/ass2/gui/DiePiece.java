@@ -16,7 +16,7 @@ public class DiePiece extends ImageView {
         setFitHeight(Viewer.TILE_SIZE);
         setFitWidth(Viewer.TILE_SIZE);
         setLayoutX(Viewer.TILE_SIZE * (x - 97) + 1);
-        setLayoutY(Viewer.TILE_SIZE * (getNumericValue(y)-1));
+        setLayoutY(Viewer.TILE_SIZE * (7 - getNumericValue(y)));
     }
 
     public Image getImage(char orientation) {
