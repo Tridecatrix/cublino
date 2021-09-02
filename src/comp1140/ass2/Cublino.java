@@ -133,7 +133,57 @@ public class Cublino {
      * @return 1 if player one has won, 2 if player two has won, 3 if the result is a draw, otherwise 0.
      */
     public static int isGameOverPur(String state) {
-        return -1; // FIXME Task 6 (D)
+
+        // extract the dice from the state string
+        ArrayList<String> p1Dice = new ArrayList<>();
+        ArrayList<String> p2Dice = new ArrayList<>();
+        ArrayList<String> dice = new ArrayList<>();
+        int whiteendcount = 0;
+        int blackendcount = 0;
+        int whiteendscore= 0;
+        int blackendscore = 0;
+        for (int i = 1; i < state.length(); i += 3) {
+            dice.add(state.substring(i, i + 3));
+
+            if (Character.isUpperCase(state.charAt(i))){
+                System.out.println("whitedice");
+                p1Dice.add(state.substring(i, i + 3));
+                if(state.charAt(i+2) == '7'){
+                    whiteendcount +=1;
+                    int top =  state.charAt(i) - 'A';
+                    whiteendscore += 1+ top/4;
+                }
+            }
+            else {
+                System.out.println("blackdice");
+                p2Dice.add(state.substring(i, i + 3));
+                if(state.charAt(i+2) == '1'){
+                    blackendcount +=1;
+                    int top =  state.charAt(i) - 'a';
+                    blackendscore += 1+ top/4;
+                }
+            }
+        }
+        System.out.println(whiteendcount);
+        System.out.println(blackendcount);
+        System.out.println(whiteendscore);
+        System.out.println(blackendscore);
+        if(blackendcount == 7 || whiteendcount == 7){
+            System.out.println("game should be over");
+
+            if(whiteendscore==blackendscore) {
+                return 3;
+            }
+
+            if(whiteendscore >blackendscore){
+                return 1;
+            }
+
+            else {
+                return 2;
+            }
+        }
+        else return 0;
     }
 
     /**
