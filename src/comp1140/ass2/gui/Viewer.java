@@ -1,5 +1,6 @@
 package comp1140.ass2.gui;
 
+import comp1140.ass2.Cublino;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -7,7 +8,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+
+import java.awt.*;
 
 
 /**
@@ -23,11 +27,18 @@ public class Viewer extends Application {
     private static final int VIEWER_WIDTH = 933;
     private static final int VIEWER_HEIGHT = 700;
 
-    private static final String URI_BASE = "assets/";
+    public static final int TILE_SIZE = 75;
+    public static final int V_TILES = 7;
+    public static final int H_TILES = 7;
+    public static final int BORDER_OFFSET = 2;
 
     private final Group root = new Group();
     private final Group controls = new Group();
+    private final Pane board = new Pane();
+    private final Group tileGroup = new Group();
+    private final Group dieGroup = new Group();
     private TextField textField;
+
 
     /**
      * Draw a placement in the window, removing any previously drawn one
@@ -35,7 +46,18 @@ public class Viewer extends Application {
      * @param placement A valid placement string
      */
     void makePlacement(String placement) {
-        // FIXME Task 4 (CR): implement the simple game state viewer
+        dieGroup.getChildren().clear();
+        board.getChildren().clear();
+
+        if (Cublino.isStateValid(placement)) {
+            for (int i = 1, n = placement.length(); i < n; i += 3) {
+                DiePiece die = new DiePiece(placement.charAt(i), placement.charAt(i+1), placement.charAt(i+2));
+                dieGroup.getChildren().add(die);
+            }
+        }
+
+        board.getChildren().add(tileGroup);
+        board.getChildren().add(dieGroup);
     }
 
     /**
@@ -58,12 +80,33 @@ public class Viewer extends Application {
         controls.getChildren().add(hb);
     }
 
+
+    public void makeBoard() {
+
+        for (int i = 0; i < V_TILES; i++) {
+            for (int j = 0; j < H_TILES; j++) {
+                Tile tile = new Tile(i, j);
+
+                tileGroup.getChildren().add(tile);
+
+            }
+        }
+
+        board.setPrefSize(H_TILES * TILE_SIZE + BORDER_OFFSET, V_TILES * TILE_SIZE + BORDER_OFFSET);
+        board.setStyle("-fx-background-color: black;");
+        board.getChildren().add(tileGroup);
+        board.setLayoutX((VIEWER_WIDTH - (TILE_SIZE * H_TILES)) / 2.0);
+        board.setLayoutY(20);
+    }
+
     @Override
     public void start(Stage primaryStage) throws Exception {
         primaryStage.setTitle("Cublino Viewer");
         Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
 
-        root.getChildren().add(controls);
+        makeBoard();
+
+        root.getChildren().addAll(controls, board);
 
         makeControls();
 
