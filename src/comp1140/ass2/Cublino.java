@@ -94,8 +94,6 @@ public class Cublino {
             // check that each player has 7 dice
             if (p1Dice.size() != 7 || p2Dice.size() != 7) return false;
 
-            System.out.println("SHOUT!: "+dice);
-
             // check that for each player, not all of the dice are at
             // the end of the board (row = 7 for player 1, row = 1 for player 2)
             return !(p1Dice.stream().allMatch(d -> d.charAt(2) == '7') && p2Dice.stream().allMatch(d -> d.charAt(2) == '1'));
@@ -103,6 +101,7 @@ public class Cublino {
         else if (variant == 'c') {
             // check that each player has at most 7 dice
             if (p1Dice.size() > 7 || p2Dice.size() > 7) return false;
+
             // check that no more than one player has gotten a dice to the end of the board
             // (one of the players must have no dice at the end)
             // plus that there's at least one die remaining (since the rules don't
