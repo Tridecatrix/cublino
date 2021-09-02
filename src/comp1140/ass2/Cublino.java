@@ -133,7 +133,43 @@ public class Cublino {
      * @return 1 if player one has won, 2 if player two has won, 3 if the result is a draw, otherwise 0.
      */
     public static int isGameOverPur(String state) {
-        return -1; // FIXME Task 6 (D)
+        // edited version of code from task 3 that now counts number of dice at end of board and sums their values
+        int whiteendcount = 0;
+        int blackendcount = 0;
+        int whiteendscore= 0;
+        int blackendscore = 0;
+        for (int i = 1; i < state.length(); i += 3) {
+            if (Character.isUpperCase(state.charAt(i))){
+                if(state.charAt(i+2) == '7'){
+                    whiteendcount +=1;
+                    int top =  state.charAt(i) - 'A';
+                    whiteendscore += 1+ top/4;
+                }
+            }
+            else {
+                if(state.charAt(i+2) == '1'){
+                    blackendcount +=1;
+                    int top =  state.charAt(i) - 'a';
+                    blackendscore += 1+ top/4;
+                }
+            }
+        }
+        // checks if either player has 7 dice at the end
+        if(blackendcount == 7 || whiteendcount == 7){
+            // returns outcome based on players scores
+            if(whiteendscore==blackendscore) {
+                return 3;
+            }
+
+            if(whiteendscore >blackendscore){
+                return 1;
+            }
+
+            else {
+                return 2;
+            }
+        }
+        else return 0;
     }
 
     /**
@@ -158,7 +194,41 @@ public class Cublino {
      * @return true if the step is valid for the given state, otherwise false
      */
     public static Boolean isValidStepPur(String state, String step) {
-        return null; // FIXME Task 7 (D)
+        String startpos = step.substring(0,2);
+        String endpos = step.substring(2,4);
+        int playermulti;
+
+        if (Character.isUpperCase(state.charAt(0))) playermulti = 1;
+        else playermulti = -1;
+
+        int moveforwards = playermulti*(endpos.charAt(1) - startpos.charAt(1));
+        int movesideways = endpos.charAt(0) - startpos.charAt(0);
+
+        // deals with backwards moves and moves too large
+        if(moveforwards<0) return false;
+        if(moveforwards!=0 && movesideways!=0) return false;
+        if(moveforwards>2 || movesideways >2 || movesideways <-2)return false;
+
+        // sets up to check if a jump move has a middle die
+        boolean middleposthere = true;
+        String midpos = "";
+
+        if(moveforwards == 2 || movesideways ==2 || movesideways == -2){
+            middleposthere = false;
+            int colmid =  (endpos.charAt(0) + startpos.charAt(0))/2;
+            int rowmid =  (endpos.charAt(1) + startpos.charAt(1))/2;
+            midpos = Character.toString(colmid) + Character.toString(rowmid);
+        }
+
+        // checks if there is a dice already in final position and if there is the dice needed for a jump
+        for (int i = 1; i < state.length(); i += 3) {
+            if(endpos.equals(state.substring(i+1, i+3))){
+                return false;
+            }
+            if(!middleposthere && midpos.equals(state.substring(i+1, i+3))) middleposthere = true;
+        }
+        // will always be true if it is a tip move
+        return middleposthere;
     }
 
     /**
