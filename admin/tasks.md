@@ -37,6 +37,8 @@ Brodie: Make GUI playable (10)
 
 Adnan: Work on Contra's rules (14)
 
+Next meeting time: Friday 1800
+
 ## Week 7
 
 ## Week 8
