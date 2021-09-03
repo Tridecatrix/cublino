@@ -31,6 +31,12 @@ Everyone: Discuss plans regarding using encodings with Georgiana on Tuesday + me
 
 ## Mid-Semester Break
 
+Alex: Complete rest of Pur's rules (8 and 9)
+
+Brodie: Make GUI playable (10)
+
+Adnan: Work on Contra's rules (14)
+
 ## Week 7
 
 ## Week 8
