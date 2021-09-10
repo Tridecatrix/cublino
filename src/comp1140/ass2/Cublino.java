@@ -253,7 +253,23 @@ public class Cublino {
      * @return true if the move is valid for the given state, otherwise false
      */
     public static Boolean isValidMovePur(String state, String move) {
-        return null; // FIXME Task 8 (P)
+        if(move.length()<4 || move.length()%2 != 0){return false;}
+        if(move.substring(0,2).equals(move.substring(move.length()-2))){return false;}
+        for(int i = 0;i<move.length()-2;i=i+2){
+            if(!isValidStepPur(state,move.substring(i,i+4))){return false;}
+            if(i!=0){
+                if(move.charAt(i+3) - move.charAt(i+1) != 2 && Math.abs(move.charAt(i+2) - move.charAt(i)  )!=2){ return false;}
+            }
+        }
+        boolean correctdiceinposition = false;
+        boolean isplayer1turn = Character.isUpperCase(state.charAt(0));
+        for(int i = 1;i<state.length()-2;i=i+3){
+            if(move.substring(0,2).equals(state.substring(i+1,i+3))){
+                if(isplayer1turn == Character.isUpperCase(state.charAt(i))){correctdiceinposition =true;}
+            }
+
+        }
+        return correctdiceinposition;
     }
 
     /**
