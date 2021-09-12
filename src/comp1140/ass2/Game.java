@@ -19,6 +19,9 @@ public abstract class Game {
      * called by the constructor of Pur and Contra */
     public void initialiseBoard() {}
 
+    /** Sets up the board according to a string encoding */
+    public void initialiseBoard(String initialState) {}
+
     /** Proceed with this turn of the game, which involves playing
      * whatever steps and moves and running whatever checks are
      * required based on the variant of the game, then changing
@@ -32,6 +35,9 @@ public abstract class Game {
      * rules and return either the color that won, or 'd' for draw */
     public abstract char winner();
 
+    /** Convert to string encoding */
+    public String convertToStringEncoding() { return ""; }
+
     /** Return an array of locations that can be moved to by
      * the player whose color is specified */
     public abstract Location[] availableMoves(char color);
@@ -40,6 +46,8 @@ public abstract class Game {
 class Pur extends Game {
     /** Begin a new Pur game */
     public Pur() {}
+
+    public Pur(String startState) {}
 
     public void playTurn() {}
 
@@ -76,6 +84,10 @@ class Pur extends Game {
 }
 
 class Contra extends Game {
+    public Contra() {}
+
+    public Contra(String startState) {}
+
     public void playTurn() {}
 
     /** Same methods as for Pur */

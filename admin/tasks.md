@@ -31,11 +31,11 @@ Everyone: Discuss plans regarding using encodings with Georgiana on Tuesday + me
 
 ## Mid-Semester Break
 
-Alex: Complete rest of Pur's rules (8 and 9)
+Alex: Complete rest of Pur's rules in string mode (8 and 9)
 
-Brodie: Make GUI playable (10)
+Brodie: Make GUI playable (10), work on game over checks and string encoding conversions (6')
 
-Adnan: Work on Contra's rules (14)
+Adnan: Work on Contra's rules (14), work on Pur rules in our classes (7', 8', 9')
 
 Next meeting time: Friday 1800
 
